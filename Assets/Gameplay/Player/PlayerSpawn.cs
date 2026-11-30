@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace Gameplay.Player
@@ -6,6 +7,12 @@ namespace Gameplay.Player
     {
         public bool spawnOnStart = true;
         
+        public Transform spawnPosition;
         
+        private void Start()
+        {
+            if (spawnOnStart)
+                PlayerManager.Instance.SpawnPlayer(spawnPosition == null ? transform.position : spawnPosition.position);
+        }
     }
 }

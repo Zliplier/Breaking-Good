@@ -10,12 +10,14 @@ namespace Gameplay.Player
         [field: SerializeField] public GameObject playerPrefab { get; private set; }
         [field: SerializeField] public GameObject playerInstance { get; private set; }
 
-        public GameObject SpawnPlayer()
+        public GameObject SpawnPlayer(Vector3 spawnPosition)
         {
             if (playerInstance != null)
                 return playerInstance;
             
             playerInstance = Instantiate(playerPrefab, spawnTransform == null ? transform : spawnTransform);
+            playerInstance.transform.position = spawnPosition;
+            playerInstance.name = "Player Instance";
             
             return playerInstance;
         }

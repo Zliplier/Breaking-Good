@@ -17,9 +17,10 @@ namespace Gameplay.Player
         [Header("Input")]
         [field: SerializeField] public PlayerMapContext playerInputMap { get; private set; }
         
-        private List<IInteractable> interactables = new();
+        private List<Interactable> interactables = new();
         
-
+        public Interactable target => interactables.FirstOrDefault();
+        
         private void Awake()
         {
             colliderEventCaller.OnTriggerEnterEvent.AddListener(TriggerEnter);
@@ -38,18 +39,35 @@ namespace Gameplay.Player
 
         private void TriggerEnter(Collider other)
         {
-            if (other.TryGetComponent<IInteractable>(out var interactable) && !interactables.Contains(interactable))
+            if (other.TryGetComponent<Interactable>(out var interactable) && !interactables.Contains(interactable))
             {
                 interactables.Add(interactable);
+                SortInteractables();
             }
         }
 
         private void TriggerExit(Collider other)
         {
-            if (other.TryGetComponent<IInteractable>(out var interactable) && interactables.Contains(interactable))
+            if (other.TryGetComponent<Interactable>(out var interactable) && interactables.Contains(interactable))
             {
+                target.Selection(false);
                 interactables.Remove(interactable);
+                SortInteractables();
             }
+        }
+
+        private void SortInteractables()
+        {
+            if (interactables.Count == 0)
+                return;
+            
+            interactables.Sort((a, b) => Vector3.Distance(point.position, a.transform.position).CompareTo(Vector3.Distance(point.position, b.transform.position)));
+
+            foreach (var interactable in interactables)
+            {
+                interactable.Selection(false);
+            }
+            target.Selection(true);
         }
         
         public void Interact(InputAction.CallbackContext context)
@@ -58,19 +76,11 @@ namespace Gameplay.Player
             {
                 if (interactables.Count == 0)
                     return;
-                
-                IInteractable target = interactables.FirstOrDefault();
 
                 if (target == null)
                     return;
                 
-                foreach (var interactable in interactables)
-                {
-                    if (Vector3.Distance(point.position, interactable.transform.position) < Vector3.Distance(point.position, target.transform.position))
-                        target = interactable;
-                }
-                
-                target.Interact();
+                target.Interact(PlayerController.Instance.pawn);
             }
         }
     }

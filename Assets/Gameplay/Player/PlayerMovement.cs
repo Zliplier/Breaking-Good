@@ -1,6 +1,7 @@
 using InputSO;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Zlipacket.Core.Tools.Utilities;
 
 namespace Gameplay.Player
 {
@@ -10,28 +11,42 @@ namespace Gameplay.Player
         public float walkSpeed = 7;
         public float groundAccel = 10;
         public float groundDecel = 20;
+        public float airAccel;
+        public float airDecel;
+        public Vector3 gravity;
+        public float gravityAccel;
         
         [Range(0, 1)]
         public float turnCompensation = 0.9f;
+        
+        public LayerMask groundLayer;
+        public Vector3 groundBoxSize;
+        public float groundRayDistance;
         
         [Header("Input")]
         [field: SerializeField] public PlayerMapContext playerInputMap { get; private set; }
 
         [Header("Components")]
         [SerializeField] private Rigidbody rb;
+        [SerializeField] private Transform feetPos;
         
         [Header("Enable")]
         public bool moveEnabled = true;
+        public bool gravityEnabled = true;
         
+        public bool IsGrounded { get; private set; } = true;
         public bool IsFacingRight { get; private set; } = true;
         
-        public float acceleration => groundAccel;
-        public float deceleration => groundDecel;
+        public Vector3 ForwardVector => IsFacingRight ? Vector3.right : Vector3.left;
+        
+        public float acceleration => IsGrounded? groundAccel : airAccel;
+        public float deceleration => IsGrounded? groundDecel : airDecel;
         public Vector3 movementInput { get; private set; } = Vector3.zero;
         
         //Velocity
-        private Vector3 velocity => moveVelocity + additionalVelocity;
+        private Vector3 velocity => moveVelocity + gravityVelocity + additionalVelocity;
         private Vector3 moveVelocity;
+        private Vector3 gravityVelocity = Vector3.zero;
         private Vector3 additionalVelocity = Vector3.zero;
         
         private void OnEnable()
@@ -58,8 +73,16 @@ namespace Gameplay.Player
         
         private void FixedUpdate()
         {
+            CollisionCheck();
+            DebugGroundCheck();
+            
+            if (gravityEnabled)
+                HandleGravity();
+            
             HandleHorizontal();
 	        
+            
+            
             //HandleImpulse();
 	        
             ApplyMovement();
@@ -83,10 +106,10 @@ namespace Gameplay.Player
                 moveVelocity.x -= moveVelocity.x * turnCompensation;
             }
 
-            if ((moveVelocity.z < 0 && movementInput.z > 0) || (moveVelocity.z < 0 && movementInput.z > 0))
+            /*if ((moveVelocity.z < 0 && movementInput.z > 0) || (moveVelocity.z < 0 && movementInput.z > 0))
             {
                 moveVelocity.z -= moveVelocity.z * turnCompensation;
-            }
+            }*/
         }
 
         private void ApplyMovement()
@@ -115,6 +138,70 @@ namespace Gameplay.Player
                 moveVelocity, 
                 movementInput * targetSpeed, 
                 accelRate * Time.fixedDeltaTime);
+        }
+        
+        private void HandleGravity()
+        {
+            if (IsGrounded)
+                gravityVelocity = Vector3.zero;
+            else
+                gravityVelocity = Vector3.Lerp(gravityVelocity, gravity, gravityAccel * Time.fixedDeltaTime);
+        }
+        
+        private void CollisionCheck()
+        {
+            GroundCheck();
+        }
+
+        private void GroundCheck()
+        {
+            Vector3 boxSize = groundBoxSize;
+            Vector3 boxOrigin = feetPos.position;
+
+            bool hit = Physics.BoxCast(boxOrigin, boxSize / 2, Vector3.down, out var groundHit, Quaternion.identity,
+                groundRayDistance, groundLayer);
+            if (hit)
+            {
+                if (!IsGrounded)
+                {
+                    IsGrounded = true;
+                    OnLanding();
+                }
+            }
+            else
+            {
+                if (IsGrounded)
+                {
+                    IsGrounded = false;
+                    TakeOff();
+                }
+            }
+        }
+
+        private void OnLanding()
+        {
+            //Debug.Log("OnLanding");
+            /*CancelJump();
+            
+            jumpUsed = 0;
+            jumpCoyoteTime = 0f;*/
+            
+            gravityVelocity = Vector3.zero;
+        }
+
+        private void TakeOff()
+        {
+            //Debug.Log("TakeOff");
+            //jumpCoyoteTime = jumpCoyote;
+        }
+        
+        private void DebugGroundCheck()
+        {
+            Vector3 boxSize = groundBoxSize;
+            Vector3 boxOrigin = feetPos.position;
+            Color color = IsGrounded ? Color.green : Color.red;
+            
+            ExtDebug.DrawBoxCastBox(boxOrigin, boxSize / 2, Quaternion.identity, Vector3.down, groundRayDistance, color);
         }
     }
 }

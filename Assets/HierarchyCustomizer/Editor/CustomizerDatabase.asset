@@ -169,3 +169,9 @@ MonoBehaviour:
     hasIcon: 1
     iconName: Prefab Icon
     isCustomIcon: 0
+  - key: GlobalObjectId_V1-2-99c9720ab356a0642a771bea13969a05-1858530085-0
+    hasColor: 0
+    color: {r: 0.35, g: 0.55, b: 0.85, a: 0.35}
+    hasIcon: 1
+    iconName: Prefab Icon
+    isCustomIcon: 0
