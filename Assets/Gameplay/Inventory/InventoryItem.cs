@@ -16,6 +16,5 @@ namespace Gameplay.Inventory
         public string name;
         public Sprite sprite;
         public Sprite icon;
-        public ItemHolder prefab;
     }
 }

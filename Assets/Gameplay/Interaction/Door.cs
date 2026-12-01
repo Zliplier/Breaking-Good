@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using Zlipacket.Core.Tools.Extension;
 using Zlipacket.Core.Tools.Utilities;
 
 namespace Gameplay.Interaction
@@ -7,38 +8,57 @@ namespace Gameplay.Interaction
     public class Door : Interactable
     {
         public Door connectedDoor;
-        
         public Transform doorPoint;
-
         public float cooldown = 0.5f;
-        
-        private Timer timer;
 
-        private void Awake()
-        {
-            timer = new Timer(cooldown);
-            timer.Stop();
-        }
+        private float lockedUntil;
 
-        private void Update()
-        {
-            timer.Tick(Time.deltaTime);
-        }
+        public bool IsOnCooldown => Time.time < lockedUntil;
+
+        public void StartCooldown() => lockedUntil = Time.time + cooldown;
 
         public override void Interact(GameObject interactor)
         {
-            if (timer.IsRunning)
+            if (connectedDoor == null || IsOnCooldown)
                 return;
-            
-            interactor.transform.position = connectedDoor.doorPoint.position;
-            connectedDoor.timer.Start();
+
+            // Lock both so you can't instantly ping-pong or double-trigger
+            StartCooldown();
+            connectedDoor.StartCooldown();
+
+            Teleport(interactor, connectedDoor.doorPoint.position);
+        }
+
+        private static void Teleport(GameObject obj, Vector3 position)
+        {
+            /*if (obj.TryGetComponent<CharacterController>(out var cc))
+            {
+                cc.enabled = false;               // CC overrides transform changes otherwise
+                obj.transform.position = position;
+                cc.enabled = true;
+            }
+            else */
+            if (obj.TryGetComponentInChildren<Rigidbody>(out var rb))
+            {
+                rb.position = position;
+                rb.transform.position = position;
+                // Optionally zero the velocity here
+                // (rb.velocity in older Unity, rb.linearVelocity in Unity 6)
+            }
+            else
+            {
+                obj.transform.position = position;
+            }
+
+            Physics.SyncTransforms(); // make triggers/colliders see the new position right away
         }
 
         public override void Selection(bool isSelected)
         {
             base.Selection(isSelected);
-            if (connectedDoor.outline.outlineEnabled != isSelected)
-                connectedDoor?.Selection(isSelected);
+
+            if (connectedDoor != null && connectedDoor.outline.outlineEnabled != isSelected)
+                connectedDoor.Selection(isSelected);
         }
     }
 }

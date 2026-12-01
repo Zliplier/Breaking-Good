@@ -17,8 +17,6 @@ namespace Gameplay.Interaction
 
         public virtual void Selection(bool isSelected)
         {
-            Debug.Log("Selection: " + isSelected);
-            
             if (outline != null)
                 outline.SetOutlineEnabled(isSelected);
             if (prompt != null)

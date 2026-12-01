@@ -57,6 +57,7 @@ namespace Gameplay.Player
     {
         Idle, 
         Move, 
+        Steal, 
         Hide,
     }
 }

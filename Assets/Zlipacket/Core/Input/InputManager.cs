@@ -26,19 +26,10 @@ namespace Zlipacket.Core.Input
             if (inputActionAsset == null)
                 return;
             foreach(var map in inputMapContexts)
+            {
                 map?.Initialize(inputActionAsset);
-        }
-
-        public void OnEnable()
-        {
-            foreach (var map in inputMapContexts)
                 map?.EnableMap();
-        }
-
-        private void OnDisable()
-        {
-            foreach (var map in inputMapContexts)
-                map?.DisableMap();
+            }
         }
     }
 }

@@ -1,6 +1,4 @@
-using System;
 using System.Collections.Generic;
-using System.Linq;
 using Gameplay.Interaction;
 using InputSO;
 using UnityEngine;
@@ -13,75 +11,81 @@ namespace Gameplay.Player
     {
         [SerializeField] private Transform point;
         [field: SerializeField] public ColliderEventCaller colliderEventCaller { get; private set; }
-        
+
         [Header("Input")]
         [field: SerializeField] public PlayerMapContext playerInputMap { get; private set; }
-        
-        private List<Interactable> interactables = new();
-        
-        public Interactable target => interactables.FirstOrDefault();
-        
+
+        private readonly List<Interactable> interactables = new();
+        private Interactable current;
+
+        public Interactable target => current;
+
         private void Awake()
         {
             colliderEventCaller.OnTriggerEnterEvent.AddListener(TriggerEnter);
             colliderEventCaller.OnTriggerExitEvent.AddListener(TriggerExit);
         }
 
-        private void OnEnable()
+        private void OnDestroy()
         {
-            playerInputMap.OnInteract += Interact;
+            colliderEventCaller.OnTriggerEnterEvent.RemoveListener(TriggerEnter);
+            colliderEventCaller.OnTriggerExitEvent.RemoveListener(TriggerExit);
         }
 
-        private void OnDisable()
-        {
-            playerInputMap.OnInteract -= Interact;
-        }
+        private void OnEnable()  => playerInputMap.OnInteract += Interact;
+        private void OnDisable() => playerInputMap.OnInteract -= Interact;
+
+        private void Update() => RefreshTarget();
 
         private void TriggerEnter(Collider other)
         {
-            if (other.transform.parent.TryGetComponent<Interactable>(out var interactable) && !interactables.Contains(interactable))
-            {
+            var interactable = other.GetComponentInParent<Interactable>();
+            if (interactable != null && !interactables.Contains(interactable))
                 interactables.Add(interactable);
-                SortInteractables();
-            }
         }
 
         private void TriggerExit(Collider other)
         {
-            if (other.transform.parent.TryGetComponent<Interactable>(out var interactable) && interactables.Contains(interactable))
-            {
-                target.Selection(false);
+            var interactable = other.GetComponentInParent<Interactable>();
+            if (interactable != null)
                 interactables.Remove(interactable);
-                SortInteractables();
-            }
         }
 
-        private void SortInteractables()
+        private void RefreshTarget()
         {
-            if (interactables.Count == 0)
-                return;
-            
-            interactables.Sort((a, b) => Vector3.Distance(point.position, a.transform.position).CompareTo(Vector3.Distance(point.position, b.transform.position)));
+            interactables.RemoveAll(i => i == null || !i.isActiveAndEnabled);
 
-            foreach (var interactable in interactables)
+            Interactable best = null;
+            float bestDist = float.MaxValue;
+
+            foreach (var i in interactables)
             {
-                interactable.Selection(false);
+                float d = (point.position - i.transform.position).sqrMagnitude;
+                if (d < bestDist)
+                {
+                    bestDist = d;
+                    best = i;
+                }
             }
-            target.Selection(true);
+
+            if (best == current)
+                return;
+
+            if (current != null)
+                current.Selection(false);
+
+            current = best;
+
+            if (current != null)
+                current.Selection(true);
         }
-        
+
         public void Interact(InputAction.CallbackContext context)
         {
-            if (context.started)
-            {
-                if (interactables.Count == 0)
-                    return;
+            if (!context.performed || current == null)
+                return;
 
-                if (target == null)
-                    return;
-                
-                target.Interact(PlayerController.Instance.pawn);
-            }
+            current.Interact(PlayerController.Instance.pawn);
         }
     }
 }

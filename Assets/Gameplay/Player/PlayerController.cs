@@ -13,7 +13,7 @@ namespace Gameplay.Player
         [field: SerializeField] public PlayerMovement playerMovement { get; private set; }
         [field: SerializeField] public PlayerInteractor playerInteractor { get; private set; }
         [field: SerializeField] public PlayerInventory playerInventory { get; private set; }
-        [field: SerializeField] public PlayerAlert playerAlert { get; private set; }
+        [field: SerializeField] public PlayerStealth PlayerStealth { get; private set; }
         [field: SerializeField] public PlayerAnimator playerAnimator { get; private set; }
         
         private StateMachine<PlayerController> stateMachine;
@@ -28,10 +28,14 @@ namespace Gameplay.Player
             stateMachine.AddState<PlayerIdle>();
             stateMachine.AddState<PlayerMove>();
             stateMachine.AddState<PlayerHide>();
+            stateMachine.AddState<PlayerSteal>();
+            stateMachine.AddState<PlayerFail>();
             
             // Transition
             stateMachine.AddAnyTrigger<PlayerHide>("Hide");
             stateMachine.AddAnyTrigger<PlayerIdle>("Show");
+            stateMachine.AddAnyTrigger<PlayerSteal>("Steal");
+            stateMachine.AddAnyTrigger<PlayerFail>("Fail");
             
             stateMachine.Start<PlayerIdle>();
         }
@@ -50,5 +54,9 @@ namespace Gameplay.Player
         {
             stateMachine.LateTick();
         }
+
+        public void Hide() => stateMachine.Fire("Hide");
+        public void Show() => stateMachine.Fire("Show");
+        public void Steal() => stateMachine.Fire("Steal");
     }
 }

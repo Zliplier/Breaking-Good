@@ -10,7 +10,6 @@ namespace Gameplay.Player.PlayerState
             base.OnEnter();
             //Debug.Log("Enter Idle");
             Owner.playerAnimator.Play(nameof(PlayerAnimationName.Idle));
-            
         }
 
         public override void OnUpdate()
