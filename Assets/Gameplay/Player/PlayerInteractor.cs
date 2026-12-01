@@ -39,7 +39,7 @@ namespace Gameplay.Player
 
         private void TriggerEnter(Collider other)
         {
-            if (other.TryGetComponent<Interactable>(out var interactable) && !interactables.Contains(interactable))
+            if (other.transform.parent.TryGetComponent<Interactable>(out var interactable) && !interactables.Contains(interactable))
             {
                 interactables.Add(interactable);
                 SortInteractables();
@@ -48,7 +48,7 @@ namespace Gameplay.Player
 
         private void TriggerExit(Collider other)
         {
-            if (other.TryGetComponent<Interactable>(out var interactable) && interactables.Contains(interactable))
+            if (other.transform.parent.TryGetComponent<Interactable>(out var interactable) && interactables.Contains(interactable))
             {
                 target.Selection(false);
                 interactables.Remove(interactable);

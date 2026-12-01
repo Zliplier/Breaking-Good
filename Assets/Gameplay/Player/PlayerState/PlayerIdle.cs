@@ -8,7 +8,7 @@ namespace Gameplay.Player.PlayerState
         public override void OnEnter()
         {
             base.OnEnter();
-            Debug.Log("Enter Idle");
+            //Debug.Log("Enter Idle");
             Owner.playerAnimator.Play(nameof(PlayerAnimationName.Idle));
             
         }

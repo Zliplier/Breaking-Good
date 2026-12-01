@@ -8,7 +8,7 @@ namespace Gameplay.Player.PlayerState
         public override void OnEnter()
         {
             base.OnEnter();
-            Debug.Log("Enter Move");
+            //Debug.Log("Enter Move");
             Owner.playerAnimator.Play(nameof(PlayerAnimationName.Move));
         }
 

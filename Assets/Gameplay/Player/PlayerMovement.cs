@@ -62,7 +62,7 @@ namespace Gameplay.Player
         private void MovementInput(InputAction.CallbackContext context)
         {
             Vector2 input = context.ReadValue<Vector2>();
-            movementInput = input != Vector2.zero ? new Vector3(input.x, 0f, input.y).normalized : Vector3.zero;
+            movementInput = input != Vector2.zero ? new Vector3(input.x, 0f, 0f).normalized : Vector3.zero;
         }
         
         private void Update()

@@ -764,7 +764,7 @@ Camera:
   far clip plane: 1000
   field of view: 60.000004
   orthographic: 1
-  orthographic size: 10
+  orthographic size: 7
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -947,7 +947,7 @@ Transform:
   m_GameObject: {fileID: 403572880}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: -1.29, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1019,11 +1019,12 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 403572880}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 91beb14d68d44f34d8babaa7966bbbea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpriteOutlineRenderer
+  outlineEnabled: 0
   outlineColor: {r: 1, g: 1, b: 1, a: 1}
   thickness: 0.5
   offset: {x: 0, y: 0}
@@ -2047,7 +2048,7 @@ Transform:
   m_GameObject: {fileID: 1188405040}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -1.198, z: 0}
+  m_LocalPosition: {x: 0, y: -1.045, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2102,9 +2103,9 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 5
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 400138608, guid: e026005352fe6cc41b2cf2c4692c208f, type: 3}
+  m_Sprite: {fileID: 1419425901, guid: 0c3f85aeec7938f4dbac915a9b7a86a7, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 1
+  m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 1, y: 2}
@@ -2680,7 +2681,7 @@ Transform:
   m_GameObject: {fileID: 1427189319}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: -1.29, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2752,11 +2753,12 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1427189319}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 91beb14d68d44f34d8babaa7966bbbea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpriteOutlineRenderer
+  outlineEnabled: 0
   outlineColor: {r: 1, g: 1, b: 1, a: 1}
   thickness: 0.5
   offset: {x: 0, y: 0}
@@ -2812,6 +2814,7 @@ MonoBehaviour:
   prompt: {fileID: 0}
   connectedDoor: {fileID: 1581711573}
   doorPoint: {fileID: 1328636433}
+  cooldown: 0.5
 --- !u!1 &1573364656
 GameObject:
   m_ObjectHideFlags: 0
@@ -2912,6 +2915,7 @@ MonoBehaviour:
   prompt: {fileID: 0}
   connectedDoor: {fileID: 1531185455}
   doorPoint: {fileID: 244009918}
+  cooldown: 0.5
 --- !u!1 &1598658123
 GameObject:
   m_ObjectHideFlags: 0
@@ -3637,7 +3641,7 @@ MonoBehaviour:
     CustomLookAtTarget: 0
   Lens:
     FieldOfView: 60.000004
-    OrthographicSize: 10
+    OrthographicSize: 7
     NearClipPlane: 0.3
     FarClipPlane: 1000
     Dutch: 0
