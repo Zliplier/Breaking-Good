@@ -1,6 +1,9 @@
+using System;
 using System.Collections.Generic;
 using Gameplay.Inventory;
+using InputSO;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using Zlipacket.Core.UI;
 
 namespace Gameplay.Player
@@ -11,29 +14,61 @@ namespace Gameplay.Player
         public List<InventorySlot> display;
         public InventorySlot slotPrefab;
         
-        [Header("Inventory")]
-        public List<ItemData> inventory;
-        
-        public void Add(ItemData item)
+        [Header("Input")]
+        [field: SerializeField] public PlayerMapContext playerInputMap { get; private set; }
+
+        private void OnEnable()
         {
-            Debug.Log($"Adding item {item.name}");
-            inventory.Add(item);
+            playerInputMap.OnScrollLeft += ScrollLeft;
+            playerInputMap.OnScrollRight += ScrollRight;
         }
 
-        public void SyncDisplay()
+        private void OnDisable()
         {
-            foreach (var item in inventory)
+            playerInputMap.OnScrollLeft -= ScrollLeft;
+            playerInputMap.OnScrollRight -= ScrollRight;
+        }
+
+        public void ScrollRight(InputAction.CallbackContext context)
+        {
+            if (context.performed)
+                flowDisplay.Next();
+        }
+
+        public void ScrollLeft(InputAction.CallbackContext context)
+        {
+            if (context.performed)
+                flowDisplay.Previous();
+        }
+
+        public void Add(ItemData item)
+        {
+            Debug.Log($"Adding item {item.name} from inventory.");
+            
+            InventorySlot slot = display.Find(slot => slot.item == item);
+            
+            if (slot != null)
             {
-                
-                
-                
-                
+                slot.Add(1);
             }
+            else
+            {
+                CreateSlot(item, 1);
+            }
+        }
+
+        public void Remove(ItemData item)
+        {
+            Debug.Log($"Removing item {item.name} from inventory.");
+            
+            
         }
 
         public void CreateSlot(ItemData item, int number)
         {
-            
+            InventorySlot slot = flowDisplay.AddItem<InventorySlot>(slotPrefab, -1);
+            slot.SetSlot(item, number);
+            display.Add(slot);
         }
     }
 }

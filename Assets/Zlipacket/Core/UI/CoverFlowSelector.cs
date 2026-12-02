@@ -283,6 +283,14 @@ namespace Zlipacket.Core.UI
             return rt;
         }
 
+        public T AddItem<T>(T prefab, int index = -1) where T : Component
+        {
+            T item = Instantiate(prefab, content);
+            var rt = (RectTransform)item.transform;
+            AddItem(rt, index);
+            return item;
+        }
+
         /// <summary>Add an existing RectTransform as an item. index &lt; 0 appends to the end.</summary>
         public void AddItem(RectTransform item, int index = -1)
         {

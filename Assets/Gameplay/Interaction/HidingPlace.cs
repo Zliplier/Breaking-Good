@@ -6,7 +6,9 @@ namespace Gameplay.Interaction
 {
     public class HidingPlace : Interactable
     {
+        public SpriteRenderer sprite;
         public SpriteRenderer hiddenSprite;
+        public bool hideOriginalSprite = false;
 
         public bool IsHidden { get; private set; } = false;
 
@@ -30,6 +32,7 @@ namespace Gameplay.Interaction
             IsHidden = false;
             PlayerController.Instance.Show();
             hiddenSprite.gameObject.SetActive(false);
+            sprite.gameObject.SetActive(true);
         }
 
         private void Hide()
@@ -37,6 +40,7 @@ namespace Gameplay.Interaction
             IsHidden = true;
             PlayerController.Instance.Hide();
             hiddenSprite.gameObject.SetActive(true);
+            sprite.gameObject.SetActive(!hideOriginalSprite);
         }
     }
 }
