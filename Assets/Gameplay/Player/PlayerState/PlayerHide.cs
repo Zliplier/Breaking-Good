@@ -9,12 +9,22 @@ namespace Gameplay.Player.PlayerState
         {
             base.OnEnter();
             
-            //Owner.playerAnimator.Play(nameof(PlayerAnimationName.Hide));
+            Owner.playerStealth.Hide();
+            Owner.playerMovement.moveEnabled = false;
         }
 
         public override void OnUpdate()
         {
             base.OnUpdate();
+            
+        }
+
+        public override void OnExit()
+        {
+            base.OnExit();
+            
+            Owner.playerStealth.Show();
+            Owner.playerMovement.moveEnabled = true;
         }
     }
 }

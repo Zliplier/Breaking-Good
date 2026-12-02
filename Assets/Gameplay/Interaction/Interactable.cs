@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace Gameplay.Interaction
 {
@@ -7,8 +8,13 @@ namespace Gameplay.Interaction
     {
         public SpriteOutlineRenderer outline;
         public GameObject prompt;
+        
+        public UnityEvent onInteract;
 
-        public abstract void Interact(GameObject interactor);
+        public virtual void Interact(GameObject interactor)
+        {
+            onInteract?.Invoke();
+        }
 
         private void OnEnable()
         {

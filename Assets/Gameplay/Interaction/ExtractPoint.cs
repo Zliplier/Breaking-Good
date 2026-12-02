@@ -1,7 +1,14 @@
+using UnityEngine;
+
 namespace Gameplay.Interaction
 {
-    public class ExtractPoint
+    public class ExtractPoint : Interactable
     {
         
+        
+        public override void Interact(GameObject interactor)
+        {
+            base.Interact(interactor);
+        }
     }
 }

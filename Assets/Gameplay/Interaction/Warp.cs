@@ -5,10 +5,10 @@ using Zlipacket.Core.Tools.Utilities;
 
 namespace Gameplay.Interaction
 {
-    public class Door : Interactable
+    public class Warp : Interactable
     {
-        public Door connectedDoor;
-        public Transform doorPoint;
+        public Warp connectedWarp;
+        public Transform warpPoint;
         public float cooldown = 0.5f;
 
         private float lockedUntil;
@@ -19,14 +19,16 @@ namespace Gameplay.Interaction
 
         public override void Interact(GameObject interactor)
         {
-            if (connectedDoor == null || IsOnCooldown)
+            if (connectedWarp == null || IsOnCooldown)
                 return;
+            
+            onInteract?.Invoke();
 
             // Lock both so you can't instantly ping-pong or double-trigger
             StartCooldown();
-            connectedDoor.StartCooldown();
+            connectedWarp.StartCooldown();
 
-            Teleport(interactor, connectedDoor.doorPoint.position);
+            Teleport(interactor, connectedWarp.warpPoint.position);
         }
 
         private static void Teleport(GameObject obj, Vector3 position)
@@ -57,8 +59,8 @@ namespace Gameplay.Interaction
         {
             base.Selection(isSelected);
 
-            if (connectedDoor != null && connectedDoor.outline.outlineEnabled != isSelected)
-                connectedDoor.Selection(isSelected);
+            if (connectedWarp != null && connectedWarp.outline.outlineEnabled != isSelected)
+                connectedWarp.Selection(isSelected);
         }
     }
 }

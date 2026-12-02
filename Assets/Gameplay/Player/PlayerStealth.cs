@@ -9,7 +9,21 @@ namespace Gameplay.Player
 
         public float alert;
         public float maxAlert;
-        
-        
+
+        public GameObject visual;
+
+        public bool IsHiding { get; private set; } = false;
+
+        public void Hide()
+        {
+            visual.SetActive(false);
+            IsHiding = true;
+        }
+
+        public void Show()
+        {
+            visual.SetActive(true);
+            IsHiding = false;
+        }
     }
 }

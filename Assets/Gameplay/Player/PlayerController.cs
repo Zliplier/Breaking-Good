@@ -13,7 +13,7 @@ namespace Gameplay.Player
         [field: SerializeField] public PlayerMovement playerMovement { get; private set; }
         [field: SerializeField] public PlayerInteractor playerInteractor { get; private set; }
         [field: SerializeField] public PlayerInventory playerInventory { get; private set; }
-        [field: SerializeField] public PlayerStealth PlayerStealth { get; private set; }
+        [field: SerializeField] public PlayerStealth playerStealth { get; private set; }
         [field: SerializeField] public PlayerAnimator playerAnimator { get; private set; }
         
         private StateMachine<PlayerController> stateMachine;

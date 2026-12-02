@@ -20,7 +20,9 @@ namespace Gameplay.Interaction
         private void Start()
         {
             if (itemPool.Count > 0)
-                holdItem = itemPool[Random.Range(0, itemPool.Count)].data;
+            {
+                Add(itemPool[Random.Range(0, itemPool.Count)].data);
+            }
         }
 
         public override void Selection(bool isSelected)
@@ -34,6 +36,8 @@ namespace Gameplay.Interaction
         {
             if (holdItem == null)
                 return;
+            
+            onInteract?.Invoke();
             
             PlayerController.Instance.playerInventory.Add(holdItem);
             PlayerController.Instance.Steal();
