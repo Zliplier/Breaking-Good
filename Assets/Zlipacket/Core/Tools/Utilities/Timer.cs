@@ -51,5 +51,10 @@ namespace Zlipacket.Core.Tools.Utilities
                 }
             }
         }
+
+        public void AddTime(float time)
+        {
+            
+        }
     }
 }

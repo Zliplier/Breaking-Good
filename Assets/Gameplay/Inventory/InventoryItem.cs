@@ -16,5 +16,12 @@ namespace Gameplay.Inventory
         public string name;
         public Sprite sprite;
         public Sprite icon;
+
+        public ItemData(ItemData data)
+        {
+            name = data.name;
+            sprite = data.sprite;
+            icon = data.icon;
+        }
     }
 }

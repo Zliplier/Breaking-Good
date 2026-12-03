@@ -5,11 +5,6 @@ namespace Gameplay.Player
 {
     public class PlayerStealth : MonoBehaviour
     {
-        public Slider alertBar;
-
-        public float alert;
-        public float maxAlert;
-
         public GameObject visual;
 
         public bool IsHiding { get; private set; } = false;

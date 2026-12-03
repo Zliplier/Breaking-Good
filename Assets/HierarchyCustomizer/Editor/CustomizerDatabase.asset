@@ -175,3 +175,147 @@ MonoBehaviour:
     hasIcon: 1
     iconName: Prefab Icon
     isCustomIcon: 0
+  - key: 574845e5c84dbc94dbf087dd2cf77af0
+    hasColor: 1
+    color: {r: 0.78, g: 0.74, b: 0.2, a: 1}
+    hasIcon: 0
+    iconName: 
+    isCustomIcon: 0
+  - key: 41e4291e1b3aad94cb9fd21bf0701392
+    hasColor: 0
+    color: {r: 0.35, g: 0.55, b: 0.85, a: 0.35}
+    hasIcon: 0
+    iconName: 
+    isCustomIcon: 0
+  - key: b8f18b32cbc1105499281556971547c6
+    hasColor: 1
+    color: {r: 0.8, g: 0.24, b: 0.24, a: 1}
+    hasIcon: 0
+    iconName: 
+    isCustomIcon: 0
+  - key: 8b3b99ace2d10bd4d8793bbc273b5aa1
+    hasColor: 1
+    color: {r: 0.25, g: 0.45, b: 0.85, a: 1}
+    hasIcon: 0
+    iconName: 
+    isCustomIcon: 0
+  - key: GlobalObjectId_V1-2-4e603832b37878f48b98404a0e9a527f-36552416-0
+    hasColor: 0
+    color: {r: 0.35, g: 0.55, b: 0.85, a: 0.35}
+    hasIcon: 1
+    iconName: AudioSource Icon
+    isCustomIcon: 0
+  - key: GlobalObjectId_V1-2-4e603832b37878f48b98404a0e9a527f-1393105092-0
+    hasColor: 0
+    color: {r: 0.35, g: 0.55, b: 0.85, a: 0.35}
+    hasIcon: 1
+    iconName: Image Icon
+    isCustomIcon: 0
+  - key: GlobalObjectId_V1-2-4e603832b37878f48b98404a0e9a527f-832575517-0
+    hasColor: 0
+    color: {r: 0.35, g: 0.55, b: 0.85, a: 0.35}
+    hasIcon: 1
+    iconName: Skybox Icon
+    isCustomIcon: 0
+  - key: GlobalObjectId_V1-2-4e603832b37878f48b98404a0e9a527f-410087039-0
+    hasColor: 0
+    color: {r: 0.35, g: 0.55, b: 0.85, a: 0.35}
+    hasIcon: 1
+    iconName: Light Icon
+    isCustomIcon: 0
+  - key: GlobalObjectId_V1-2-4e603832b37878f48b98404a0e9a527f-2074892009-0
+    hasColor: 0
+    color: {r: 0.35, g: 0.55, b: 0.85, a: 0.35}
+    hasIcon: 1
+    iconName: TrailRenderer Icon
+    isCustomIcon: 0
+  - key: GlobalObjectId_V1-2-4e603832b37878f48b98404a0e9a527f-2067440133-0
+    hasColor: 1
+    color: {r: 0.25, g: 0.45, b: 0.85, a: 1}
+    hasIcon: 1
+    iconName: Folder Icon
+    isCustomIcon: 0
+  - key: GlobalObjectId_V1-2-4e603832b37878f48b98404a0e9a527f-5411658060520731493-472456667313844024
+    hasColor: 1
+    color: {r: 0.25, g: 0.45, b: 0.85, a: 1}
+    hasIcon: 1
+    iconName: Folder Icon
+    isCustomIcon: 0
+  - key: GlobalObjectId_V1-2-4e603832b37878f48b98404a0e9a527f-5549202701956140252-4186092679551323368
+    hasColor: 1
+    color: {r: 0.35, g: 0.7, b: 0.3, a: 1}
+    hasIcon: 1
+    iconName: Folder Icon
+    isCustomIcon: 0
+  - key: GlobalObjectId_V1-2-4e603832b37878f48b98404a0e9a527f-1464574252501595071-153040070498574743
+    hasColor: 1
+    color: {r: 0.8, g: 0.24, b: 0.24, a: 1}
+    hasIcon: 1
+    iconName: Folder Icon
+    isCustomIcon: 0
+  - key: GlobalObjectId_V1-2-4e603832b37878f48b98404a0e9a527f-536540210003212334-153040070498574743
+    hasColor: 0
+    color: {r: 0.35, g: 0.55, b: 0.85, a: 0.35}
+    hasIcon: 1
+    iconName: AudioSource Icon
+    isCustomIcon: 0
+  - key: b647b9f89ec339845b41dda074e35043
+    hasColor: 1
+    color: {r: 0.35, g: 0.7, b: 0.3, a: 1}
+    hasIcon: 0
+    iconName: 
+    isCustomIcon: 0
+  - key: GlobalObjectId_V1-2-4e603832b37878f48b98404a0e9a527f-5596236942609815144-472456667313844024
+    hasColor: 1
+    color: {r: 0.25, g: 0.45, b: 0.85, a: 1}
+    hasIcon: 1
+    iconName: GameObject Icon
+    isCustomIcon: 0
+  - key: GlobalObjectId_V1-2-4e603832b37878f48b98404a0e9a527f-1916370671048850248-4186092679551323368
+    hasColor: 1
+    color: {r: 0.35, g: 0.7, b: 0.3, a: 1}
+    hasIcon: 1
+    iconName: GameObject Icon
+    isCustomIcon: 0
+  - key: GlobalObjectId_V1-2-4e603832b37878f48b98404a0e9a527f-353317672683564909-153040070498574743
+    hasColor: 1
+    color: {r: 0.8, g: 0.24, b: 0.24, a: 1}
+    hasIcon: 1
+    iconName: Folder Icon
+    isCustomIcon: 0
+  - key: GlobalObjectId_V1-2-99c9720ab356a0642a771bea13969a05-1956469891-0
+    hasColor: 0
+    color: {r: 0.35, g: 0.55, b: 0.85, a: 0.35}
+    hasIcon: 1
+    iconName: MeshRenderer Icon
+    isCustomIcon: 0
+  - key: GlobalObjectId_V1-2-99c9720ab356a0642a771bea13969a05-5596236942609815144-4501331940278407437
+    hasColor: 1
+    color: {r: 0.25, g: 0.45, b: 0.85, a: 1}
+    hasIcon: 1
+    iconName: Folder Icon
+    isCustomIcon: 0
+  - key: GlobalObjectId_V1-2-99c9720ab356a0642a771bea13969a05-1916370671048850248-5428009100438552453
+    hasColor: 1
+    color: {r: 0.35, g: 0.7, b: 0.3, a: 1}
+    hasIcon: 1
+    iconName: Folder Icon
+    isCustomIcon: 0
+  - key: GlobalObjectId_V1-2-99c9720ab356a0642a771bea13969a05-353317672683564909-3387944470049688058
+    hasColor: 1
+    color: {r: 0.8, g: 0.24, b: 0.24, a: 1}
+    hasIcon: 1
+    iconName: Folder Icon
+    isCustomIcon: 0
+  - key: GlobalObjectId_V1-2-99c9720ab356a0642a771bea13969a05-7254596721240640291-3387944470049688058
+    hasColor: 0
+    color: {r: 0.35, g: 0.55, b: 0.85, a: 0.35}
+    hasIcon: 1
+    iconName: AudioSource Icon
+    isCustomIcon: 0
+  - key: GlobalObjectId_V1-2-99c9720ab356a0642a771bea13969a05-7422914242336184241-3387944470049688058
+    hasColor: 0
+    color: {r: 0.35, g: 0.55, b: 0.85, a: 0.35}
+    hasIcon: 1
+    iconName: NavMeshAgent Icon
+    isCustomIcon: 0

@@ -10,6 +10,7 @@ namespace Gameplay.Interaction
         public Warp connectedWarp;
         public Transform warpPoint;
         public float cooldown = 0.5f;
+        public bool showConnectedWarpInteract = false;
 
         private float lockedUntil;
 
@@ -59,7 +60,7 @@ namespace Gameplay.Interaction
         {
             base.Selection(isSelected);
 
-            if (connectedWarp != null && connectedWarp.outline.outlineEnabled != isSelected)
+            if (connectedWarp != null && connectedWarp.outline.outlineEnabled != isSelected && showConnectedWarpInteract)
                 connectedWarp.Selection(isSelected);
         }
     }

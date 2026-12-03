@@ -82,7 +82,7 @@ namespace Gameplay.Player
 
         public void Interact(InputAction.CallbackContext context)
         {
-            if (!context.performed || current == null)
+            if (!context.performed || current == null || PauseManager.Instance.IsPaused)
                 return;
 
             current.Interact(PlayerController.Instance.pawn);

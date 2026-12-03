@@ -30,6 +30,9 @@ namespace Zlipacket.Core.UI
         [Tooltip("After building the layout, disable Layout Group + Content Size Fitter so items can be " +
                  "scaled / reordered without the layout moving them.")]
         [SerializeField] private bool freezeLayoutAfterBuild = true;
+        [Tooltip("Keep the items invisible until the first build has positioned them, so they never flash at the " +
+                 "edge / unscaled while the canvas is still settling. Adds a CanvasGroup to Content if it has none.")]
+        [SerializeField] private bool hideUntilFirstBuild = true;
 
         [Header("ScrollRect Setup (applied on Awake)")]
         [SerializeField] private bool autoConfigureScrollRect = true;
@@ -106,6 +109,13 @@ namespace Zlipacket.Core.UI
         private Vector2 lastViewportSize;
         private Coroutine buildRoutine;
         private RectTransform selectedItemRef;  // lets selection survive items being added/removed
+        private bool rebuildQueued;             // rebuild requested; runs in this frame's LateUpdate
+        private int rebuildStartIndex = -1;
+        private bool hasBuilt;                  // true after the first completed build
+        private readonly List<KeyValuePair<RectTransform, int>> pendingInserts = new List<KeyValuePair<RectTransform, int>>();
+        private CanvasGroup contentGroup;
+        private float contentAlphaBackup = 1f;
+        private bool contentHidden;
         private int queuedIndex = -1;           // ScrollToIndex() requested before the build finished
 
         private float SettleVelocity => settleVelocityRatio * pitch;
@@ -150,11 +160,12 @@ namespace Zlipacket.Core.UI
             isSnapping = false;
             pendingSnap = false;
             buildRoutine = null;
+            rebuildQueued = false;
         }
 
         private void Update()
         {
-            if (!isReady) return;
+            if (!isReady || items.Count == 0) return;
 
             if (isSnapping)
             {
@@ -190,6 +201,14 @@ namespace Zlipacket.Core.UI
         // Run after ScrollRect / snap moved the content so visuals never lag a frame behind.
         private void LateUpdate()
         {
+            // Adds / removes / resizes requested earlier this frame are applied here, before anything is
+            // rendered, so a new item never shows up at the wrong place for even one frame.
+            if (rebuildQueued && isReady)
+            {
+                int idx = rebuildStartIndex;
+                BuildNow(idx);
+            }
+
             if (isReady) UpdateVisuals();
         }
 
@@ -244,17 +263,17 @@ namespace Zlipacket.Core.UI
         // =====================================================================
         // Public API
         // =====================================================================
+        
         public void ScrollToIndex(int index, bool instant = false)
         {
-            if (!isReady)
+            if (!isReady || items.Count == 0)
             {
-                // Called too early (e.g. from another script's Start() right after a scene load):
-                // remember it and apply as soon as the build finishes.
+                // Called too early (e.g. from another script's Start() right after a scene load, or before
+                // any items exist): remember it and apply as soon as a build with items finishes.
                 queuedIndex = index;
                 return;
             }
 
-            if (items.Count == 0) return;
             SnapTo(index, instant);
         }
 
@@ -271,22 +290,35 @@ namespace Zlipacket.Core.UI
         public void Rebuild(int startIndex = -1)
         {
             if (!isActiveAndEnabled) return;
+
+            // Fast path: already built and the viewport has a valid size, so there is nothing to wait for.
+            // Rebuild in this frame's LateUpdate (before rendering) instead of a few frames later.
+            if (isReady && HasValidViewport())
+            {
+                rebuildQueued = true;
+                if (startIndex >= 0) rebuildStartIndex = startIndex;
+                return;
+            }
+
+            // Slow path: first build / canvas still settling. Wait for a valid viewport.
             if (buildRoutine != null) StopCoroutine(buildRoutine);
             buildRoutine = StartCoroutine(BuildRoutine(startIndex));
         }
 
         /// <summary>Instantiate a prefab as a new item. index &lt; 0 appends to the end.</summary>
-        public RectTransform AddItem(GameObject prefab, int index = -1)
+        public RectTransform AddItem(GameObject prefab, int index = -1, global::System.Action<RectTransform> setup = null)
         {
             var rt = (RectTransform)Instantiate(prefab, content).transform;
+            setup?.Invoke(rt); // fill in text / images now, before the layout measures the item
             AddItem(rt, index);
             return rt;
         }
 
-        public T AddItem<T>(T prefab, int index = -1) where T : Component
+        public T AddItem<T>(T prefab, int index = -1, global::System.Action<RectTransform> setup = null) where T : Component
         {
-            T item = Instantiate(prefab, content);
-            var rt = (RectTransform)item.transform;
+            T item = Instantiate(prefab, content).GetComponent<T>();
+            var rt = (RectTransform)item.gameObject.transform;
+            setup?.Invoke(rt);
             AddItem(rt, index);
             return item;
         }
@@ -298,10 +330,14 @@ namespace Zlipacket.Core.UI
 
             if (item.parent != content) item.SetParent(content, false);
 
+            // Invisible until the rebuild places it, so it can't flash at the content origin.
+            // (BuildNow resets the scale and UpdateVisuals gives it its proper one.)
+            item.localScale = Vector3.zero;
+
             // Appending needs nothing extra: the new child is already last in the hierarchy.
-            // For a middle insert, put it in the logical list so the sibling order is restored around it.
-            if (isReady && index >= 0 && index < items.Count)
-                items.Insert(index, item);
+            // A middle insert is recorded and applied during the rebuild, so the live lists stay consistent.
+            if (index >= 0)
+                pendingInserts.Add(new KeyValuePair<RectTransform, int>(item, index));
 
             Rebuild(); // keeps the currently selected item selected
         }
@@ -318,15 +354,10 @@ namespace Zlipacket.Core.UI
             if (i < 0) return;
 
             items.RemoveAt(i);
-            if (destroy)
-            {
-                Destroy(item.gameObject);
-            }
-            else
-            {
-                SetSelectablesEnabled(item, true); // restore its buttons before hiding it
-                item.gameObject.SetActive(false);
-            }
+
+            SetSelectablesEnabled(item, true);  // restore its buttons before it goes away
+            item.gameObject.SetActive(false);   // leaves the layout right now; Destroy() is only deferred
+            if (destroy) Destroy(item.gameObject);
 
             Rebuild(); // keeps the selected item if it still exists, otherwise selects its neighbour
         }
@@ -355,6 +386,8 @@ namespace Zlipacket.Core.UI
             isSnapping = false;
             pendingSnap = false;
 
+            if (hideUntilFirstBuild && !hasBuilt) HideContent(); // don't show unpositioned items
+
             yield return null; // let the Canvas compute the viewport size first
 
             // After a scene load the canvas / parent layouts can take a few frames to settle, and the
@@ -382,6 +415,19 @@ namespace Zlipacket.Core.UI
                 yield return null;
             }
 
+            BuildNow(startIndex);
+            buildRoutine = null;
+        }
+
+        // Synchronous build: collect items, lay them out, add centering padding, freeze, snap to selection.
+        // Safe to call from LateUpdate so a change never renders in an intermediate state.
+        private void BuildNow(int startIndex)
+        {
+            rebuildQueued = false;
+            rebuildStartIndex = -1;
+            isSnapping = false;
+            pendingSnap = false;
+
             RestoreSiblingOrder();
             CollectItems();
 
@@ -390,8 +436,10 @@ namespace Zlipacket.Core.UI
                 SelectedIndex = -1;
                 CenteredIndex = -1;
                 selectedItemRef = null;
-                buildRoutine = null;
-                yield break;
+                hasBuilt = true;
+                ShowContent();
+                isReady = true; // ready, just empty: the next AddItem() can take the fast path
+                return;
             }
 
             scrollRect.StopMovement();
@@ -452,7 +500,36 @@ namespace Zlipacket.Core.UI
             }
             SnapTo(Mathf.Clamp(start, 0, items.Count - 1), true);
 
-            buildRoutine = null;
+            hasBuilt = true;
+            ShowContent();
+        }
+
+        private bool HasValidViewport()
+        {
+            Vector2 s = viewport.rect.size;
+            return (horizontal ? s.x : s.y) > 1f;
+        }
+
+        private void HideContent()
+        {
+            if (contentHidden) return;
+
+            if (contentGroup == null)
+            {
+                contentGroup = content.GetComponent<CanvasGroup>();
+                if (contentGroup == null) contentGroup = content.gameObject.AddComponent<CanvasGroup>();
+            }
+
+            contentAlphaBackup = contentGroup.alpha;
+            contentGroup.alpha = 0f;
+            contentHidden = true;
+        }
+
+        private void ShowContent()
+        {
+            if (!contentHidden) return;
+            if (contentGroup != null) contentGroup.alpha = contentAlphaBackup;
+            contentHidden = false;
         }
 
         private void RestoreSiblingOrder()
@@ -460,6 +537,16 @@ namespace Zlipacket.Core.UI
             // We reorder siblings at runtime for draw order; put them back in logical order
             // before the Layout Group runs again, otherwise it would shuffle positions.
             items.RemoveAll(x => x == null); // items destroyed since the last build
+
+            // Middle inserts requested via AddItem(..., index): put them at their logical position now,
+            // so the sibling order below is restored around them. (Appended items need nothing.)
+            if (hasBuilt)
+            {
+                foreach (var p in pendingInserts)
+                    if (p.Key != null && !items.Contains(p.Key))
+                        items.Insert(Mathf.Clamp(p.Value, 0, items.Count), p.Key);
+            }
+            pendingInserts.Clear();
 
             for (int i = 0; i < items.Count; i++)
                 items[i].SetSiblingIndex(i);

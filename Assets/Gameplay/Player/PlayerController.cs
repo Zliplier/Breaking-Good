@@ -1,6 +1,7 @@
 using System;
 using Gameplay.Player.PlayerState;
 using UnityEngine;
+using Zlipacket.Core.Camera;
 using Zlipacket.Core.HSM;
 using Zlipacket.Core.Tools.Utilities;
 
@@ -9,6 +10,7 @@ namespace Gameplay.Player
     public class PlayerController : Singleton<PlayerController>
     {
         [field: SerializeField] public GameObject pawn { get; private set; }
+        [field: SerializeField] public Canvas canvas { get; private set; }
         
         [field: SerializeField] public PlayerMovement playerMovement { get; private set; }
         [field: SerializeField] public PlayerInteractor playerInteractor { get; private set; }
@@ -38,6 +40,15 @@ namespace Gameplay.Player
             stateMachine.AddAnyTrigger<PlayerFail>("Fail");
             
             stateMachine.Start<PlayerIdle>();
+        }
+
+        private void Start()
+        {
+            CameraManager.Instance.cinemachineCamera.Follow = pawn.transform;
+            CameraManager.Instance.cinemachineCamera.UpdateTargetCache();
+            
+            canvas.renderMode = RenderMode.ScreenSpaceCamera;
+            canvas.worldCamera = CameraManager.Instance.camera != null ? CameraManager.Instance.camera : Camera.main;
         }
 
         private void Update()

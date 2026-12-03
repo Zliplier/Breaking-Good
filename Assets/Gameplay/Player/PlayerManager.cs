@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using Zlipacket.Core.Camera;
 using Zlipacket.Core.Tools.Utilities;
 
 namespace Gameplay.Player

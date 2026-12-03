@@ -13,7 +13,7 @@ namespace Gameplay.Inventory
 
         public void SetSlot(ItemData item, int number)
         {
-            Debug.Log("Set slot " + item.icon.name);
+            //Debug.Log("Set slot " + item.icon.name);
             this.item = item;
             itemIcon.sprite = this.item.icon;
             SetNumber(number);

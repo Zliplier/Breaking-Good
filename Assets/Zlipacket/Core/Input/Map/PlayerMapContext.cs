@@ -21,6 +21,7 @@ namespace InputSO
         public event UnityAction<InputAction.CallbackContext> OnInteract;
         public event UnityAction<InputAction.CallbackContext> OnScrollLeft;
         public event UnityAction<InputAction.CallbackContext> OnScrollRight;
+        public event UnityAction<InputAction.CallbackContext> OnEscape;
 
         public override string ActionMapName => "Player";
 
@@ -34,6 +35,7 @@ namespace InputSO
             Subscribe("Interact", ctx => OnInteract?.Invoke(ctx));
             Subscribe("Scroll Left", ctx => OnScrollLeft?.Invoke(ctx));
             Subscribe("Scroll Right", ctx => OnScrollRight?.Invoke(ctx));
+            Subscribe("Escape", ctx => OnEscape?.Invoke(ctx));
         }
     }
 }

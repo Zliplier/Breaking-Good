@@ -61,6 +61,9 @@ namespace Gameplay.Player
 
         private void MovementInput(InputAction.CallbackContext context)
         {
+            if (PauseManager.Instance.IsPaused)
+                return;
+            
             Vector2 input = context.ReadValue<Vector2>();
             movementInput = input != Vector2.zero ? new Vector3(input.x, 0f, 0f).normalized : Vector3.zero;
         }
