@@ -32,13 +32,19 @@ namespace Gameplay.Player
         public void ScrollRight(InputAction.CallbackContext context)
         {
             if (context.performed)
+            {
+                Debug.Log("Scroll Right");
                 flowDisplay.Next();
+            }
         }
 
         public void ScrollLeft(InputAction.CallbackContext context)
         {
             if (context.performed)
+            {
+                Debug.Log("Scroll Left");
                 flowDisplay.Previous();
+            }
         }
 
         public void Add(ItemData item)
