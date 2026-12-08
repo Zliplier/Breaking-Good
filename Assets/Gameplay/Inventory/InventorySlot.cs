@@ -1,3 +1,4 @@
+using Gameplay.Player;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -28,7 +29,7 @@ namespace Gameplay.Inventory
         {
             if (number <= 0)
             {
-                Destroy(gameObject);
+                PlayerController.Instance.playerInventory.flowDisplay.RemoveItem((RectTransform)transform, true);
             }
             this.number = number;
             numberText.gameObject.SetActive(number > 1);

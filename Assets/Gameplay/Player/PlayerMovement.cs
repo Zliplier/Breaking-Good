@@ -1,3 +1,4 @@
+using Gameplay.Scene;
 using InputSO;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -61,7 +62,7 @@ namespace Gameplay.Player
 
         private void MovementInput(InputAction.CallbackContext context)
         {
-            if (PauseManager.Instance.IsPaused)
+            if (PauseManager.Instance.IsPaused || HeistScene.Instance.IsPlayerWin || HeistScene.Instance.IsGameOver)
                 return;
             
             Vector2 input = context.ReadValue<Vector2>();

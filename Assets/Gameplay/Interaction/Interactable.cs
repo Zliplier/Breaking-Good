@@ -11,14 +11,14 @@ namespace Gameplay.Interaction
         
         public UnityEvent onInteract;
 
+        public virtual void Start()
+        {
+            Selection(false);
+        }
+
         public virtual void Interact(GameObject interactor)
         {
             onInteract?.Invoke();
-        }
-
-        private void OnEnable()
-        {
-            Selection(false);
         }
 
         public virtual void Selection(bool isSelected)

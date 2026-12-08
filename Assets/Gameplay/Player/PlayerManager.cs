@@ -23,7 +23,7 @@ namespace Gameplay.Player
             return playerInstance;
         }
 
-        public void DestroyPlayer()
+        public void RemovePlayer()
         {
             Destroy(playerInstance);
         }

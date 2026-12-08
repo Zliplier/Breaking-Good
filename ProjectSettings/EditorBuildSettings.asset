@@ -6,11 +6,23 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/TittleScene.unity
+    guid: 4e603832b37878f48b98404a0e9a527f
+  - enabled: 1
     path: Assets/Scenes/TestingScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
   - enabled: 1
     path: Assets/Scenes/LoadingScene.unity
     guid: 10c0eb589f7bece4491a8ac670470fad
+  - enabled: 1
+    path: Assets/Scenes/PauseScene.unity
+    guid: bf544dc755a0c174ebf97dfa6e956b6c
+  - enabled: 1
+    path: Assets/Scenes/WinScene.unity
+    guid: 384f888b4f3bd5d4fac7045eadc1cd00
+  - enabled: 1
+    path: Assets/Scenes/FailScene.unity
+    guid: ab7c2ff8eab9ff9439074c10e4b9e944
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 40761d25b7ed07b478b854c31d1923ae, type: 3}
   m_UseUCBPForAssetBundles: 0

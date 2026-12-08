@@ -92,7 +92,7 @@ namespace Gameplay
                 return default(T);
             }
         }
-        public void SetBlackboardKey<T>(string blackboardName, string key, T value)
+        public void SetBlackboardValue<T>(string blackboardName, string key, T value)
         {
             Blackboard blackboard = GetBlackboard(blackboardName);
             if (blackboard == null)

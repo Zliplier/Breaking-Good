@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Gameplay.Interaction;
+using Gameplay.Scene;
 using InputSO;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -82,7 +83,7 @@ namespace Gameplay.Player
 
         public void Interact(InputAction.CallbackContext context)
         {
-            if (!context.performed || current == null || PauseManager.Instance.IsPaused)
+            if (!context.performed || current == null || PauseManager.Instance.IsPaused || HeistScene.Instance.IsPlayerWin || HeistScene.Instance.IsGameOver)
                 return;
 
             current.Interact(PlayerController.Instance.pawn);

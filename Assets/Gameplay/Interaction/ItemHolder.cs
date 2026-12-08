@@ -33,7 +33,7 @@ namespace Gameplay.Interaction
 
         public override void Selection(bool isSelected)
         {
-            if (HeistManager.Instance.Mode == HeistMode.Steal && holdItem == null)
+            if (HeistScene.Instance.Mode == HeistMode.Steal && holdItem == null)
                 return;
             
             if (outline != null)
@@ -46,18 +46,35 @@ namespace Gameplay.Interaction
 
         public override void Interact(GameObject interactor)
         {
-            if (holdItem == null)
-                return;
-            
-            onInteract?.Invoke();
-            
-            PlayerController.Instance.playerInventory.Add(holdItem);
-            PlayerController.Instance.Steal();
-            
-            onSteal?.Invoke();
-            
-            Selection(false);
-            Remove();
+            if (HeistScene.Instance.Mode == HeistMode.Steal && holdItem != null)
+            {
+                onInteract?.Invoke();
+                
+                PlayerController.Instance.playerInventory.Add(holdItem); 
+                PlayerController.Instance.Steal();
+                
+                onSteal?.Invoke();
+                
+                if (HeistScene.Instance.Mode == HeistMode.Steal)
+                    Selection(false);
+                Remove();
+            }
+            else if (HeistScene.Instance.Mode == HeistMode.Escape)
+            {
+                onInteract?.Invoke();
+                
+                if (holdItem != null)
+                {
+                    PlayerController.Instance.playerInventory.Add(holdItem); 
+                    PlayerController.Instance.Steal();
+                    Remove();
+                }
+                else
+                {
+                    Add(PlayerController.Instance.playerInventory.Remove());
+                    PlayerController.Instance.Steal();
+                }
+            }
         }
 
         public void Add(ItemData item)

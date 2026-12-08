@@ -50,7 +50,7 @@ namespace Gameplay.Player
         {
             Debug.Log($"Adding item {item.name} to inventory.");
             
-            InventorySlot slot = display.Find(slot => slot.item == item);
+            InventorySlot slot = display.Find(slot => string.Equals(slot.item.name, item.name, StringComparison.InvariantCultureIgnoreCase));
             
             if (slot != null)
             {
@@ -62,19 +62,21 @@ namespace Gameplay.Player
             }
         }
 
-        public void Remove()
+        public ItemData Remove()
         {
             if (flowDisplay.SelectedItem == null)
-                return;
+                return null;
             
             InventorySlot slot = flowDisplay.SelectedItem.GetComponent<InventorySlot>();
+            ItemData item = new ItemData(slot.item);
             
             if (slot == null)
-                return;
+                return null;
             
             slot.Add(-1);
             
             Debug.Log($"Removing item {slot.item.name} from inventory.");
+            return item;
         }
 
         public void CreateSlot(ItemData item, int number)

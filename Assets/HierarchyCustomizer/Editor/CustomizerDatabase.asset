@@ -269,13 +269,13 @@ MonoBehaviour:
     hasColor: 1
     color: {r: 0.25, g: 0.45, b: 0.85, a: 1}
     hasIcon: 1
-    iconName: GameObject Icon
+    iconName: Folder Icon
     isCustomIcon: 0
   - key: GlobalObjectId_V1-2-4e603832b37878f48b98404a0e9a527f-1916370671048850248-4186092679551323368
     hasColor: 1
     color: {r: 0.35, g: 0.7, b: 0.3, a: 1}
     hasIcon: 1
-    iconName: GameObject Icon
+    iconName: Folder Icon
     isCustomIcon: 0
   - key: GlobalObjectId_V1-2-4e603832b37878f48b98404a0e9a527f-353317672683564909-153040070498574743
     hasColor: 1
@@ -318,4 +318,52 @@ MonoBehaviour:
     color: {r: 0.35, g: 0.55, b: 0.85, a: 0.35}
     hasIcon: 1
     iconName: NavMeshAgent Icon
+    isCustomIcon: 0
+  - key: GlobalObjectId_V1-2-4e603832b37878f48b98404a0e9a527f-739806216-0
+    hasColor: 0
+    color: {r: 0.35, g: 0.55, b: 0.85, a: 0.35}
+    hasIcon: 1
+    iconName: MeshRenderer Icon
+    isCustomIcon: 0
+  - key: GlobalObjectId_V1-2-e7aefeccb92987843a68c015c4337d16-353317672683564909-9568069
+    hasColor: 1
+    color: {r: 0.8, g: 0.24, b: 0.24, a: 1}
+    hasIcon: 1
+    iconName: Folder Icon
+    isCustomIcon: 0
+  - key: GlobalObjectId_V1-2-e7aefeccb92987843a68c015c4337d16-1916370671048850248-1333141726
+    hasColor: 1
+    color: {r: 0.35, g: 0.7, b: 0.3, a: 1}
+    hasIcon: 1
+    iconName: Folder Icon
+    isCustomIcon: 0
+  - key: GlobalObjectId_V1-2-e7aefeccb92987843a68c015c4337d16-5596236942609815144-2065901184
+    hasColor: 1
+    color: {r: 0.25, g: 0.45, b: 0.85, a: 1}
+    hasIcon: 1
+    iconName: Folder Icon
+    isCustomIcon: 0
+  - key: GlobalObjectId_V1-2-e7aefeccb92987843a68c015c4337d16-2038250557-0
+    hasColor: 1
+    color: {r: 0.25, g: 0.45, b: 0.85, a: 1}
+    hasIcon: 1
+    iconName: Folder Icon
+    isCustomIcon: 0
+  - key: GlobalObjectId_V1-2-4e603832b37878f48b98404a0e9a527f-1174679548-0
+    hasColor: 0
+    color: {r: 0.35, g: 0.55, b: 0.85, a: 0.35}
+    hasIcon: 1
+    iconName: Grid Icon
+    isCustomIcon: 0
+  - key: GlobalObjectId_V1-2-4e603832b37878f48b98404a0e9a527f-1334599029-0
+    hasColor: 0
+    color: {r: 0.35, g: 0.55, b: 0.85, a: 0.35}
+    hasIcon: 1
+    iconName: Grid Icon
+    isCustomIcon: 0
+  - key: GlobalObjectId_V1-2-4e603832b37878f48b98404a0e9a527f-1376250978-0
+    hasColor: 0
+    color: {r: 0.35, g: 0.55, b: 0.85, a: 0.35}
+    hasIcon: 1
+    iconName: Grid Icon
     isCustomIcon: 0

@@ -31,7 +31,7 @@ namespace Gameplay.Player
                 else
                     animator.Play(animationName, layerIndex);
                 
-                animator.Update(0f); 
+                animator.Update(0f);
             }
             else
             {
@@ -58,6 +58,6 @@ namespace Gameplay.Player
         Idle, 
         Move, 
         Steal, 
-        Hide,
+        Fail
     }
 }

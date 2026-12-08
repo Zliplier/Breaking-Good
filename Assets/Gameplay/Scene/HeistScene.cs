@@ -1,7 +1,9 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Gameplay.Interaction;
+using Gameplay.Player;
 using InputSO;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -11,12 +13,14 @@ using Zlipacket.Core.Tools.Utilities;
 
 namespace Gameplay.Scene
 {
-    public class HeistManager : Singleton<HeistManager>
+    public class HeistScene : Singleton<HeistScene>
     {
         public RectTransform alertDisplay;
         public Slider alertBar;
         public RectTransform escapeDisplay;
         public Slider escapeBar;
+
+        public Button pauseButton;
 
         private float alert = 0f;
         public float Alert
@@ -30,8 +34,9 @@ namespace Gameplay.Scene
         }
 
         public float maxAlert;
-
         public float escapeTime;
+
+        public int heistScore { get; private set; } = 0;
         
         [Header("Input")]
         [field: SerializeField] public PlayerMapContext playerInputMap { get; private set; }
@@ -39,6 +44,8 @@ namespace Gameplay.Scene
         private List<ItemHolder> heistItems = new();
         private int stealProgress = 0;
         private Timer escapeTimer;
+
+        //private Coroutine barSwitch = null;
         
         [field: SerializeField] public HeistMode Mode { get; private set; } = HeistMode.Steal;
         
@@ -47,12 +54,12 @@ namespace Gameplay.Scene
 
         private void OnEnable()
         {
-            playerInputMap.OnEscape += Pause;
+            playerInputMap.OnEscape += PauseInput;
         }
 
         private void OnDisable()
         {
-            playerInputMap.OnEscape -= Pause;
+            playerInputMap.OnEscape -= PauseInput;
         }
 
         public override void Awake()
@@ -60,6 +67,8 @@ namespace Gameplay.Scene
             base.Awake();
             escapeTimer = new Timer(escapeTime);
             escapeTimer.OnTimerComplete += GameOver;
+            
+            pauseButton?.onClick.AddListener(Pause);
             
             alertDisplay?.gameObject.SetActive(Mode == HeistMode.Steal);
             escapeDisplay?.gameObject.SetActive(Mode == HeistMode.Escape);
@@ -71,6 +80,8 @@ namespace Gameplay.Scene
 
             foreach (var heistItem in heistItems)
                 heistItem.onSteal.AddListener(OnSteal);
+
+            Alert = 0;
         }
 
         private void Update()
@@ -96,15 +107,37 @@ namespace Gameplay.Scene
 
         public void OnSteal()
         {
+            if (Mode != HeistMode.Steal)
+                return;
             stealProgress++;
             if (stealProgress >= heistItems.Count)
                 EnterEscapeMode();
         }
 
+        public Coroutine process = null;
+        public bool IsRuning => process != null;
+
         public void Win()
         {
+            if (IsPlayerWin)
+                return;
+            
+            Debug.Log("Win");
             IsPlayerWin = true;
-            playerInputMap.OnEscape -= Pause;
+            playerInputMap.OnEscape -= PauseInput;
+            CalculateScore();
+            
+            if (process != null)
+                StopCoroutine(process);
+            
+            process = StartCoroutine(Winning());
+        }
+
+        public IEnumerator Winning()
+        {
+            
+            yield return new WaitForSecondsRealtime(1.5f);
+            SceneManager.Instance.LoadSceneAdditive("WinScene");
         }
         
         public void GameOver()
@@ -112,14 +145,35 @@ namespace Gameplay.Scene
             if (IsGameOver)
                 return;
             
+            Debug.Log("Game Over");
             IsGameOver = true;
-            IsPlayerWin = false;
-            playerInputMap.OnEscape -= Pause;
+            playerInputMap.OnEscape -= PauseInput;
+            CalculateScore();
+            
+            if (process != null)
+                StopCoroutine(process);
+            process = StartCoroutine(Failing());
         }
 
-        public void Pause(InputAction.CallbackContext context)
+        public IEnumerator Failing()
+        {
+            PlayerController.Instance.Fail();
+            // TODO: Zoom in.
+            yield return new WaitForSecondsRealtime(2f);
+            SceneManager.Instance.LoadSceneAdditive("FailScene");
+        }
+
+        public void PauseInput(InputAction.CallbackContext context)
         {
             if (!context.performed)
+                return;
+            
+            Pause();
+        }
+        
+        public void Pause()
+        {
+            if (IsGameOver || IsPlayerWin)
                 return;
 
             if (!PauseManager.Instance.IsPaused)
@@ -132,6 +186,21 @@ namespace Gameplay.Scene
                 PauseManager.Instance.Resume();
                 SceneManager.Instance.UnloadScene("PauseScene");
             }
+        }
+
+        public void CalculateScore()
+        {
+            int score = 0;
+            
+            if (heistItems.FirstOrDefault(i => i.holdItem == null) != null)
+                score = 1;
+            else if (heistItems.FirstOrDefault(i => !i.CheckItem()) != null)
+                score = 2;
+            else
+                score = 3;
+
+            heistScore = score;
+            GameManager.Instance.CurrentLevelScore = score;
         }
     }
 

@@ -194,19 +194,7 @@ MonoBehaviour:
       m_Calls: []
   OnSceneUnloaded:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: Gameplay.Player.PlayerManager, Assembly-CSharp
-        m_MethodName: DestroyPlayer
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
 --- !u!1 &5480813250891445664
 GameObject:
   m_ObjectHideFlags: 0
@@ -216,6 +204,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7056938985678586110}
+  - component: {fileID: 7865025440756486875}
   m_Layer: 0
   m_Name: Pause Manager
   m_TagString: Untagged
@@ -238,6 +227,25 @@ Transform:
   m_Children: []
   m_Father: {fileID: 2958863301445149436}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7865025440756486875
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5480813250891445664}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 311b02dd853a4b5cb93cfbe312836bb1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Zlipacket.Core.Tools.Utilities.PauseManager
+  initialized: 0
+  onPause:
+    m_PersistentCalls:
+      m_Calls: []
+  onResume:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &6171000553843695752
 GameObject:
   m_ObjectHideFlags: 0

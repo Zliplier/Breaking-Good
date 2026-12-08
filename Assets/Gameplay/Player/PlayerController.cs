@@ -69,5 +69,6 @@ namespace Gameplay.Player
         public void Hide() => stateMachine.Fire("Hide");
         public void Show() => stateMachine.Fire("Show");
         public void Steal() => stateMachine.Fire("Steal");
+        public void Fail() => stateMachine.Fire("Fail");
     }
 }

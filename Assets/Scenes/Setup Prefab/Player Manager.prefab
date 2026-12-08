@@ -46,5 +46,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Gameplay.Player.PlayerManager
   initialized: 0
   spawnTransform: {fileID: 4298106401549399577}
-  <playerPrefab>k__BackingField: {fileID: 0}
+  <playerPrefab>k__BackingField: {fileID: 6639530377469472320, guid: bf3e6ccec8381fc4380940717968ed85, type: 3}
   <playerInstance>k__BackingField: {fileID: 0}

@@ -27,7 +27,7 @@ Transform:
   m_GameObject: {fileID: 3451112853549669567}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.64, z: 0}
+  m_LocalPosition: {x: 0, y: 2.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -82,7 +82,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 10
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: b188c4030e65ddc42ac139c71317dcd8, type: 3}
+  m_Sprite: {fileID: 21300000, guid: e9e32da295e71b5449c2f73766f1ada9, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -106,7 +106,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpriteOutlineRenderer
   outlineEnabled: 1
   outlineColor: {r: 0, g: 0, b: 0, a: 1}
-  thickness: 3
+  thickness: 0
   offset: {x: 0, y: 0}
   quality: 1
 --- !u!1 &4943038496885321518
@@ -277,6 +277,12 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 21f36804590fab4419f45c1958873497, type: 2}
   - {fileID: 11400000, guid: 525ac6301a9f3c44ba39c206ee83b730, type: 2}
   - {fileID: 11400000, guid: 317e73d55fa07df40ab43364edf5d7af, type: 2}
+  - {fileID: 11400000, guid: 53ca6b66060be5240aaa465f604e65d9, type: 2}
+  - {fileID: 11400000, guid: 652d8cb7b13127644815a25bd8590f89, type: 2}
+  - {fileID: 11400000, guid: 8da4adcdf9324fc4097596c0df9368aa, type: 2}
+  onSteal:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &7534069112519251450
 GameObject:
   m_ObjectHideFlags: 0

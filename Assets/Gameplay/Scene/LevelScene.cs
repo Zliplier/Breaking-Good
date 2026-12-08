@@ -4,7 +4,7 @@ using Zlipacket.Core.UI;
 
 namespace Gameplay.Scene
 {
-    public class LevelManager : Singleton<LevelManager>
+    public class LevelScene : Singleton<LevelScene>
     {
         public SerializableDictionary<string, StarDisplay> levelsDisplay;
 

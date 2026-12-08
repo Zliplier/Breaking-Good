@@ -11,9 +11,10 @@ namespace Gameplay.Interaction
         public bool hideOriginalSprite = false;
 
         public bool IsHidden { get; private set; } = false;
-
-        private void Start()
+        
+        public override void Start()
         {
+            base.Start();
             hiddenSprite.gameObject.SetActive(false);
         }
 
