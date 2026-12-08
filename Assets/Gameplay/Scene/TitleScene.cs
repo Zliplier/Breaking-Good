@@ -19,6 +19,7 @@ namespace Gameplay.Scene
         public Button returnCredits;
 
         public PanelLayerManager panelLayerManager;
+        public float transitionSpeed = 5f;
 
         private StateMachine<TitleScene> stateMachine;
 
@@ -40,13 +41,14 @@ namespace Gameplay.Scene
             stateMachine.AddState<TitleSettings>();
             stateMachine.AddState<TitleCredits>();
             
-            stateMachine.Start<TitleMenu>();
+            
         }
 
         private void Start()
         {
             if (!BlackboardManager.Instance.GetBlackboardKey<bool>(BlackboardManager.PLAYER_SAVE_BOARD, "Initialize"))
                 continueButton.interactable = false;
+            stateMachine.Start<TitleMenu>();
         }
 
         public void NewGame()
@@ -73,7 +75,7 @@ namespace Gameplay.Scene
         {
             base.OnEnter();
             
-            panel.Show(2f);
+            panel.Show(Owner.transitionSpeed);
             panel.SetInteractableState(true);
         }
 
@@ -81,7 +83,7 @@ namespace Gameplay.Scene
         {
             base.OnExit();
             
-            panel.Hide(2f);
+            panel.Hide(Owner.transitionSpeed);
             panel.SetInteractableState(false);
         }
     }
@@ -94,7 +96,7 @@ namespace Gameplay.Scene
         {
             base.OnEnter();
             
-            panel.Show(2f);
+            panel.Show(Owner.transitionSpeed);
             panel.SetInteractableState(true);
         }
 
@@ -102,7 +104,7 @@ namespace Gameplay.Scene
         {
             base.OnExit();
             
-            panel.Hide(2f);
+            panel.Hide(Owner.transitionSpeed);
             panel.SetInteractableState(false);
         }
     }
@@ -115,7 +117,7 @@ namespace Gameplay.Scene
         {
             base.OnEnter();
             
-            panel.Show(2f);
+            panel.Show(Owner.transitionSpeed);
             panel.SetInteractableState(true);
         }
 
@@ -123,7 +125,7 @@ namespace Gameplay.Scene
         {
             base.OnExit();
             
-            panel.Hide(2f);
+            panel.Hide(Owner.transitionSpeed);
             panel.SetInteractableState(false);
         }
     }

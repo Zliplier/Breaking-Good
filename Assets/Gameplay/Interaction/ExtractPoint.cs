@@ -5,12 +5,34 @@ namespace Gameplay.Interaction
 {
     public class ExtractPoint : Interactable
     {
-        public SpriteRenderer promptDenied;
+        public SpriteRenderer openSprite;
+        public SpriteRenderer closeSprite;
+        public SpriteOutlineRenderer closeOutline;
         
+        public SpriteRenderer promptDenied;
+
+        public override void Start()
+        {
+            base.Start();
+            
+            openSprite.gameObject.SetActive(false);
+            closeSprite.gameObject.SetActive(true);
+            
+            HeistScene.Instance.onModeChanged.AddListener((HeistMode mode) =>
+            {
+                if (mode == HeistMode.Escape)
+                {
+                    openSprite.gameObject.SetActive(true);
+                    closeSprite.gameObject.SetActive(false);
+                }
+            });
+        }
+
         public override void Selection(bool isSelected)
         {
             base.Selection(isSelected);
             
+            closeOutline.SetOutlineEnabled(isSelected);
             promptDenied.gameObject.SetActive(HeistScene.Instance.Mode == HeistMode.Steal && isSelected);
         }
 

@@ -6,6 +6,7 @@ using Gameplay.Interaction;
 using Gameplay.Player;
 using InputSO;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 using Zlipacket.Core.Scene;
@@ -41,14 +42,27 @@ namespace Gameplay.Scene
         [Header("Input")]
         [field: SerializeField] public PlayerMapContext playerInputMap { get; private set; }
         
+        [Header("Events")]
+        public UnityEvent<HeistMode> onModeChanged;
+        
         private List<ItemHolder> heistItems = new();
         private int stealProgress = 0;
         private Timer escapeTimer;
 
         //private Coroutine barSwitch = null;
+
+        [SerializeField] private HeistMode mode = HeistMode.Steal;
         
-        [field: SerializeField] public HeistMode Mode { get; private set; } = HeistMode.Steal;
-        
+        public HeistMode Mode
+        {
+            get => mode;
+            private set
+            {
+                mode = value;
+                onModeChanged?.Invoke(mode);
+            }
+        }
+
         public bool IsGameOver { get; private set; } = false;
         public bool IsPlayerWin { get; private set; } = false;
 
