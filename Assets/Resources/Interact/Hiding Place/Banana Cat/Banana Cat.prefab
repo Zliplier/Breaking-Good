@@ -288,6 +288,7 @@ MonoBehaviour:
   sprite: {fileID: 2833971493720121697}
   hiddenSprite: {fileID: 2941186921040677666}
   hideOriginalSprite: 0
+  hidingPoint: {fileID: 4598516946695173952}
 --- !u!114 &1479161748101999177
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -300,8 +301,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bb009230738145b8800f738c428856d7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Zlipacket.Core.Audio.Object.SfxObject
-  clips:
-  - {fileID: 8300000, guid: 1fb1ed52653306b4cb77b4f8bda04c10, type: 3}
+  clips: []
   minVolume: 1
   maxVolume: 1
   minPitch: 1
@@ -556,7 +556,7 @@ Transform:
   m_GameObject: {fileID: 9005008804999258482}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -0.1}
+  m_LocalPosition: {x: 0, y: -1.3, z: -0.1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

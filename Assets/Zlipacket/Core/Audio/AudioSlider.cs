@@ -46,7 +46,9 @@ namespace Zlipacket.Core.Audio
         public void OnPointerUp(PointerEventData eventData)
         {
             if (sliderUpSound != null)
+            {
                 SfxManager.Instance.PlaySfx(sliderUpSound);
+            }
         }
     }
 }

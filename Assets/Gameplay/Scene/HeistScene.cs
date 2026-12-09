@@ -20,6 +20,8 @@ namespace Gameplay.Scene
         public Slider alertBar;
         public RectTransform escapeDisplay;
         public Slider escapeBar;
+        
+        public Animator unoCardDisplay;
 
         public Button pauseButton;
 
@@ -31,6 +33,8 @@ namespace Gameplay.Scene
             {
                 alert = value;
                 alertBar.value = alert / maxAlert;
+                if (alert >= maxAlert)
+                    GameOver();
             }
         }
 
@@ -102,21 +106,37 @@ namespace Gameplay.Scene
         {
             escapeTimer.Tick(Time.deltaTime);
             if (Mode == HeistMode.Escape)
-            {
                 escapeBar.value = Mathf.Clamp(1 - escapeTimer.NormalizedTime, 0f, 1f);
-            }
         }
 
+        private Coroutine modeTransitionCoroutine = null;
+        public bool IsTransitioning => modeTransitionCoroutine != null;
+        
         public void EnterEscapeMode()
         {
             if (Mode == HeistMode.Escape)
                 return;
             
             Debug.Log("Enter Escape Mode");
+
+            if (IsTransitioning)
+                StopCoroutine(modeTransitionCoroutine);
+            
+            modeTransitionCoroutine = StartCoroutine(ModeTransitioning());
+        }
+
+        private IEnumerator ModeTransitioning()
+        {
+            unoCardDisplay?.Play("Flip");
+            
+            yield return new WaitForSeconds(1f);
+            
             Mode = HeistMode.Escape;
             alertDisplay?.gameObject.SetActive(false);
             escapeDisplay?.gameObject.SetActive(true);
             escapeTimer.Start();
+
+            modeTransitionCoroutine = null;
         }
 
         public void OnSteal()
@@ -128,8 +148,8 @@ namespace Gameplay.Scene
                 EnterEscapeMode();
         }
 
-        public Coroutine process = null;
-        public bool IsRuning => process != null;
+        public Coroutine EndCoroutine = null;
+        public bool IsEnding => EndCoroutine != null;
 
         public void Win()
         {
@@ -141,16 +161,15 @@ namespace Gameplay.Scene
             playerInputMap.OnEscape -= PauseInput;
             CalculateScore();
             
-            if (process != null)
-                StopCoroutine(process);
+            if (EndCoroutine != null)
+                StopCoroutine(EndCoroutine);
             
-            process = StartCoroutine(Winning());
+            EndCoroutine = StartCoroutine(Winning());
         }
 
         public IEnumerator Winning()
         {
-            
-            yield return new WaitForSecondsRealtime(1.5f);
+            yield return null;
             SceneManager.Instance.LoadSceneAdditive("WinScene");
         }
         
@@ -164,9 +183,9 @@ namespace Gameplay.Scene
             playerInputMap.OnEscape -= PauseInput;
             CalculateScore();
             
-            if (process != null)
-                StopCoroutine(process);
-            process = StartCoroutine(Failing());
+            if (EndCoroutine != null)
+                StopCoroutine(EndCoroutine);
+            EndCoroutine = StartCoroutine(Failing());
         }
 
         public IEnumerator Failing()
@@ -215,6 +234,14 @@ namespace Gameplay.Scene
 
             heistScore = score;
             GameManager.Instance.CurrentLevelScore = score;
+        }
+
+        public void DamageTick(float damagePercentage)
+        {
+            if (Mode == HeistMode.Steal)
+                Alert += damagePercentage;
+            else
+                escapeTimer.AddDuration(-(escapeTime * damagePercentage * 0.01f));
         }
     }
 

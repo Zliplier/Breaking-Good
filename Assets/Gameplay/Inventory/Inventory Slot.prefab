@@ -164,7 +164,7 @@ RectTransform:
   m_AnchorMin: {x: 1, y: 0}
   m_AnchorMax: {x: 1, y: 0}
   m_AnchoredPosition: {x: -5, y: 5}
-  m_SizeDelta: {x: 44, y: 38.1}
+  m_SizeDelta: {x: 54.49, y: 38.1}
   m_Pivot: {x: 1, y: 0}
 --- !u!222 &8851880525697385977
 CanvasRenderer:
@@ -196,8 +196,8 @@ MonoBehaviour:
       m_Calls: []
   m_text: 67
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: f8b4c4b55e63c5445b2dcdcb4891df3e, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: f8b4c4b55e63c5445b2dcdcb4891df3e, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 36c8121a32236204abdacea5d91915d4, type: 2}
+  m_sharedMaterial: {fileID: -809343602596848362, guid: 36c8121a32236204abdacea5d91915d4, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -227,7 +227,7 @@ MonoBehaviour:
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
   m_fontSizeMax: 72
-  m_fontStyle: 1
+  m_fontStyle: 0
   m_HorizontalAlignment: 4
   m_VerticalAlignment: 256
   m_textAlignment: 65535

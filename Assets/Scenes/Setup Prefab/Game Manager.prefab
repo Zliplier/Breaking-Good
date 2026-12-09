@@ -50,6 +50,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Gameplay.GameManager
   initialized: 0
+  maxLevel: 6
+  currentLevel: 0
 --- !u!1 &1454140798852638077
 GameObject:
   m_ObjectHideFlags: 0

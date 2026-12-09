@@ -6,7 +6,7 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/TittleScene.unity
+    path: Assets/Scenes/TitleScene.unity
     guid: 4e603832b37878f48b98404a0e9a527f
   - enabled: 1
     path: Assets/Scenes/TestingScene.unity
@@ -26,6 +26,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/LevelScene.unity
     guid: e7aefeccb92987843a68c015c4337d16
+  - enabled: 1
+    path: Assets/Scenes/Levels/Level_1Scene.unity
+    guid: 8ea1c197034ee8049bee19e32cd6279f
+  - enabled: 1
+    path: Assets/Scenes/Levels/Level_2Scene.unity
+    guid: e44036e0e55541e4cbde7ceee68e7b3f
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 40761d25b7ed07b478b854c31d1923ae, type: 3}
   m_UseUCBPForAssetBundles: 0

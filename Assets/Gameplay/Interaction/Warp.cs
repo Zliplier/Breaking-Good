@@ -32,15 +32,8 @@ namespace Gameplay.Interaction
             Teleport(interactor, connectedWarp.warpPoint.position);
         }
 
-        private static void Teleport(GameObject obj, Vector3 position)
+        public static void Teleport(GameObject obj, Vector3 position)
         {
-            /*if (obj.TryGetComponent<CharacterController>(out var cc))
-            {
-                cc.enabled = false;               // CC overrides transform changes otherwise
-                obj.transform.position = position;
-                cc.enabled = true;
-            }
-            else */
             if (obj.TryGetComponentInChildren<Rigidbody>(out var rb))
             {
                 rb.position = position;

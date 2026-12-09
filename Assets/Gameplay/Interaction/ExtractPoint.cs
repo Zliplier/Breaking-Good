@@ -7,7 +7,7 @@ namespace Gameplay.Interaction
     {
         public SpriteRenderer openSprite;
         public SpriteRenderer closeSprite;
-        public SpriteOutlineRenderer closeOutline;
+        public SpriteOutlineRenderer openOutline;
         
         public SpriteRenderer promptDenied;
 
@@ -32,7 +32,7 @@ namespace Gameplay.Interaction
         {
             base.Selection(isSelected);
             
-            closeOutline.SetOutlineEnabled(isSelected);
+            openOutline.SetOutlineEnabled(isSelected);
             promptDenied.gameObject.SetActive(HeistScene.Instance.Mode == HeistMode.Steal && isSelected);
         }
 

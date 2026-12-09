@@ -16,8 +16,8 @@ namespace Gameplay.Player
             if (playerInstance != null)
                 return playerInstance;
             
-            playerInstance = Instantiate(playerPrefab, spawnTransform == null ? transform : spawnTransform);
-            playerInstance.transform.position = spawnPosition;
+            playerInstance = Instantiate(playerPrefab, spawnPosition, Quaternion.identity);
+            playerInstance.transform.parent = spawnTransform;
             playerInstance.name = "Player Instance";
             
             return playerInstance;

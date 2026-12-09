@@ -10,6 +10,8 @@ namespace Gameplay.Interaction
         public SpriteRenderer hiddenSprite;
         public bool hideOriginalSprite = false;
 
+        public Transform hidingPoint;
+
         public bool IsHidden { get; private set; } = false;
         
         public override void Start()
@@ -25,7 +27,10 @@ namespace Gameplay.Interaction
             if (IsHidden)
                 Show();
             else
+            {
+                Warp.Teleport(interactor, new Vector3(hidingPoint.position.x, interactor.transform.position.y, hidingPoint.position.z));
                 Hide();
+            }
         }
 
         private void Show()

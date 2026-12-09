@@ -11,7 +11,6 @@ namespace Gameplay.Scene
         public int level = 0;
         
         public StarDisplay starDisplay;
-
         public Button button;
 
         private void Awake()
@@ -26,10 +25,11 @@ namespace Gameplay.Scene
             
             starDisplay?.Show(GameManager.Instance.GetScore(level), false);
         }
-
+        
         public void Click()
         {
-            SceneManager.Instance.LoadScene(GameManager.LEVEL_FORMAT + level);
+            GameManager.Instance.currentLevel = level;
+            SceneManager.Instance.LoadScene(GameManager.LEVEL_FORMAT + level + "Scene");
         }
     }
 }

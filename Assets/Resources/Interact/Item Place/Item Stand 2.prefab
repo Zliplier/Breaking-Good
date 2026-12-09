@@ -171,6 +171,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 53ca6b66060be5240aaa465f604e65d9, type: 2}
   - {fileID: 11400000, guid: 8da4adcdf9324fc4097596c0df9368aa, type: 2}
   - {fileID: 11400000, guid: 652d8cb7b13127644815a25bd8590f89, type: 2}
+  - {fileID: 11400000, guid: aed804a3e3748dd439ee768e23a429fc, type: 2}
+  - {fileID: 11400000, guid: 3079f7160aaf5d54e9b3518e7cbace44, type: 2}
   onSteal:
     m_PersistentCalls:
       m_Calls: []

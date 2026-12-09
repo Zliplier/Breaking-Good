@@ -1,4 +1,5 @@
 ﻿using System;
+using UnityEngine;
 using UnityEngine.Events;
 
 namespace Zlipacket.Core.Tools.Utilities
@@ -52,9 +53,11 @@ namespace Zlipacket.Core.Tools.Utilities
             }
         }
 
-        public void AddTime(float time)
+        public void AddDuration(float time, bool clamped = false)
         {
-            
+            if (!IsRunning) return;
+
+            TimeRemaining = Mathf.Clamp(TimeRemaining + time, 0, clamped ? Duration : Mathf.Infinity);
         }
     }
 }

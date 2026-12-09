@@ -28,7 +28,7 @@ Transform:
   m_GameObject: {fileID: 1759100216141838673}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -1.55, z: 0}
+  m_LocalPosition: {x: 0, y: 0.10641843, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -139,7 +139,7 @@ Transform:
   m_GameObject: {fileID: 3005314112322299030}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.877, z: 0}
+  m_LocalPosition: {x: 0, y: 0.7794184, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -248,7 +248,7 @@ Transform:
   m_GameObject: {fileID: 3750893136262279514}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -2.577, z: 0}
+  m_LocalPosition: {x: 0, y: -0.9205815, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -400,6 +400,7 @@ MonoBehaviour:
   sprite: {fileID: 5502130928624091613}
   hiddenSprite: {fileID: 59039447243673420}
   hideOriginalSprite: 1
+  hidingPoint: {fileID: 6571085420374208036}
 --- !u!114 &2685251398332708248
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -479,7 +480,7 @@ Transform:
   m_GameObject: {fileID: 8914131349864560441}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -2.577, z: -0.059}
+  m_LocalPosition: {x: 0, y: -0.9205815, z: -0.059}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

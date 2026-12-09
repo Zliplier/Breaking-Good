@@ -84,8 +84,6 @@ namespace Gameplay.Player
                 HandleGravity();
             
             HandleHorizontal();
-	        
-            
             
             //HandleImpulse();
 	        

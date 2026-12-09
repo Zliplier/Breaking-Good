@@ -8,7 +8,7 @@ namespace Gameplay.Player.PlayerState
         {
             base.OnEnter();
             
-            Owner.playerAnimator.Play("Fail");
+            Owner.playerAnimator.Play(nameof(PlayerAnimationName.Fail));
             Owner.playerMovement.moveEnabled = false;
         }
 

@@ -53,11 +53,9 @@ namespace Gameplay.Enemy
         }
     }
 
-    public enum PlayerAnimationName
+    public enum EnemyAnimationName
     {
         Idle, 
         Move, 
-        Steal, 
-        Hide,
     }
 }

@@ -40,14 +40,12 @@ namespace Gameplay.Scene
             stateMachine.AddState<TitleMenu>();
             stateMachine.AddState<TitleSettings>();
             stateMachine.AddState<TitleCredits>();
-            
-            
         }
 
         private void Start()
         {
-            if (!BlackboardManager.Instance.GetBlackboardKey<bool>(BlackboardManager.PLAYER_SAVE_BOARD, "Initialize"))
-                continueButton.interactable = false;
+            if (BlackboardManager.Instance.GetBlackboardKey<bool>(BlackboardManager.PLAYER_SAVE_BOARD, "Initialize"))
+                continueButton.interactable = true;
             stateMachine.Start<TitleMenu>();
         }
 

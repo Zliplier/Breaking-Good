@@ -58,3 +58,30 @@ MonoBehaviour:
       boolValue: 0
       stringValue: 
       vector3Value: {x: 0, y: 0, z: 0}
+  - keyName: Level_4
+    valueType: 0
+    value:
+      type: 0
+      intValue: 0
+      floatValue: 0
+      boolValue: 0
+      stringValue: 
+      vector3Value: {x: 0, y: 0, z: 0}
+  - keyName: Level_5
+    valueType: 0
+    value:
+      type: 0
+      intValue: 0
+      floatValue: 0
+      boolValue: 0
+      stringValue: 
+      vector3Value: {x: 0, y: 0, z: 0}
+  - keyName: Level_6
+    valueType: 0
+    value:
+      type: 0
+      intValue: 0
+      floatValue: 0
+      boolValue: 0
+      stringValue: 
+      vector3Value: {x: 0, y: 0, z: 0}
