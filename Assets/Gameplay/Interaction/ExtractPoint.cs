@@ -30,8 +30,10 @@ namespace Gameplay.Interaction
 
         public override void Selection(bool isSelected)
         {
-            base.Selection(isSelected);
+            if (outline != null)
+                outline.SetOutlineEnabled(isSelected);
             
+            prompt.gameObject.SetActive(HeistScene.Instance.Mode == HeistMode.Escape && isSelected);
             openOutline.SetOutlineEnabled(isSelected);
             promptDenied.gameObject.SetActive(HeistScene.Instance.Mode == HeistMode.Steal && isSelected);
         }

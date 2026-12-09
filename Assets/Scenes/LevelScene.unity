@@ -2048,7 +2048,7 @@ PrefabInstance:
       propertyPath: m_text
       value: 'Level 3
 
-        Anywhere Door'
+        Magic Doors'
       objectReference: {fileID: 0}
     - target: {fileID: 4963712921089819411, guid: 98ac024827e3ba4488ea088fe7f8eae3, type: 3}
       propertyPath: m_AnchorMax.y
